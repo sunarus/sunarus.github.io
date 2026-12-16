@@ -1,26 +1,25 @@
 {
-  "_todo": "TEMPLATE ONLY - accountAssociation must be signed by dong for domain sunarus.github.io. Do not invent a signature.",
   "accountAssociation": {
-    "header": "",
-    "payload": "",
-    "signature": ""
+    "header": "eyJmaWQiOjk3MjAwNSwidHlwZSI6ImN1c3RvZHkiLCJrZXkiOiIweDdkRENDYzRBZmI5OTQxMEQ2YmZmNDNCQjAzMDg5ZENmMjM1OGU3RWMifQ",
+    "payload": "eyJkb21haW4iOiJzdW5hcnVzLmdpdGh1Yi5pbyJ9",
+    "signature": "g1QI5zRJz8FwiJw/hXOrtCoYiwwVFBcTfDv/Z+hU+7lpQx+A5z9x9n/94y8A/2bgnOfx62vsWK5cejvE3ntrwxs="
   },
   "miniapp": {
-    "version": "1",
-    "name": "Catsniper Game",
+    "description": "12 Word Wallet Game plus 7 free games: scatter slots, quiz, memory and coin catcher. Play credits only, no real money.",
     "homeUrl": "https://sunarus.github.io/",
     "iconUrl": "https://sunarus.github.io/icon.png",
-    "splashImageUrl": "https://sunarus.github.io/splash.png",
-    "splashBackgroundColor": "#020617",
-    "subtitle": "Free crypto games hub",
-    "description": "12 Word Wallet Game plus 7 free games: scatter slots, quiz, memory and coin catcher. Play credits only, no real money.",
+    "name": "Catsniper Game",
     "primaryCategory": "games",
+    "splashBackgroundColor": "#020617",
+    "splashImageUrl": "https://sunarus.github.io/splash.png",
+    "subtitle": "Free crypto games hub",
     "tags": [
       "games",
       "crypto",
       "scatter",
       "quiz",
       "casual"
-    ]
+    ],
+    "version": "1"
   }
 }
