@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeronom Games Achievement</title>
+<meta name="description" content="A Zeronom Games achievement card. 19 free games, 5 languages, play credits only, no real money. build by zeronom">
+<link rel="canonical" href="https://sunarus.github.io/zeronom-share/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zeronom Games">
+<meta property="og:title" content="Zeronom Games Achievement">
+<meta property="og:description" content="19 free games, 5 languages, play credits only, no real money. build by zeronom">
+<meta property="og:image" content="https://sunarus.github.io/splash.png">
+<meta property="og:url" content="https://sunarus.github.io/zeronom-share/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zeronom Games Achievement">
+<meta name="twitter:description" content="19 free games, 5 languages, play credits only, no real money. build by zeronom">
+<meta name="twitter:image" content="https://sunarus.github.io/splash.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#160b2e;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:20px;box-sizing:border-box}
+main{max-width:720px;width:100%}img{width:100%;height:auto;border-radius:20px;box-shadow:0 18px 50px #0008;background:#241047}
+h1{margin:20px 0 8px;font-size:clamp(22px,6vw,36px)}p{color:#ddd6fe;line-height:1.6}
+button{padding:12px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.65);background:#1e40af;color:#fff;font-weight:900;cursor:pointer}button#shX{background:#000}button#shFb{background:#1877f2}button#shIg{background:linear-gradient(45deg,#f59e0b,#ec4899,#8b5cf6)}a{display:inline-block;margin-top:12px;padding:14px 22px;border-radius:999px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body><main>
+<img id="card" src="https://sunarus.github.io/splash.png" alt="Zeronom Games achievement card" width="1200" height="800">
+<h1 id="title">Zeronom Games Achievement</h1>
+<p id="desc">19 free games · 5 languages · play credits only, no real money<br>build by zeronom</p>
+<a href="https://zeronom.itch.io/zeronom-games">Play Zeronom Games</a>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px">
+<button id="shX" type="button">𝕏 SHARE X</button>
+<button id="shFb" type="button">f FACEBOOK</button>
+<button id="shIg" type="button" title="Instagram: download card + copy caption">◎ INSTAGRAM</button>
+<button id="shCopy" type="button">📋 COPY TEXT</button>
+</div>
+<p style="font-size:13px">Instagram: the button downloads the card and copies the caption to post in the IG app.</p>
+</main>
+<script>
+(function(){
+"use strict";
+/* Static GitHub Pages card page: Facebook/X block workers.dev share
+   targets, so the shared URL lives here. The dynamic card image is
+   rendered by the backend and loaded only inside this page; the OG
+   preview image above stays on github.io. Params are allowlisted and
+   bounded exactly like the backend, titles derived from level. */
+var GAMES={pays:"Scatter Pays",black:"Scatter Black",bom:"Scatter Boom",classic:"Scatter Classic",dragon:"Scatter Dragon",book:"Book of Zeronom",bass:"Big Bass Cat",west:"Wild West Cat",bonus:"Daily Streak",warehouse:"Zeronom Logistic",resto:"Cat Resto Tycoon",word:"12 Word Game",word24:"24 Word Game",sniper:"Sniper Scope",coinshooter:"Coin Shooter",range:"Target Range",zombie:"Zombie Defense",quiz:"Quiz Game",memory:"Memory Match",catch:"Coin Catcher"};
+var SCORE={word:12,word24:24,sniper:100000,coinshooter:100000,range:100000,zombie:100000,quiz:100000,memory:1000,catch:999999};
+var SCATTER=["pays","black","bom","classic","dragon","book","bass","west"];
+var LT=[[1,"Warehouse Starter"],[10,"Packing Pro"],[25,"Supervisor"],[50,"Warehouse Manager"],[100,"Logistics Director"],[200,"Supply Chain Master"],[300,"Global Logistics Leader"],[400,"Empire Builder"],[500,"Legendary Logistic Tycoon"],[650,"Continental Logistics Monarch"],[800,"World Logistics Sovereign"],[999,"Supreme Logistic Emperor"]];
+var RT=[[1,"Small Stall"],[10,"Restaurant"],[25,"Big Restaurant"],[50,"Star Restaurant"],[75,"Culinary Master"],[100,"Culinary King"]];
+function titleOf(list,lv){var t=list[0][1];for(var i=0;i<list.length;i++)if(lv>=list[i][0])t=list[i][1];return t;}
+function num(v,min,max){if(!/^\d{1,10}$/.test(v||""))return null;var n=+v;return n>=min&&n<=max?n:null;}
+var q=new URLSearchParams(location.search);
+var kind=q.get("kind"),game=q.get("game");
+if(q.get("brand")!=="zeronom"||!GAMES[game])return;
+var out=new URLSearchParams({kind:kind,brand:"zeronom",game:game});
+var title=null,desc=null;
+if(kind==="win"&&SCATTER.indexOf(game)>=0){
+  var tier=q.get("tier"),amount=num(q.get("amount"),1,999999999),mult=num(q.get("mult"),0,100000);
+  var want=mult>=500?"max":mult>=35?"mega":mult>=15?"big":"win";
+  if(amount===null||mult===null||tier!==want)return;
+  var label={win:"WIN",big:"BIG WIN",mega:"MEGA WIN",max:"MAX WIN"}[tier];
+  out.set("tier",tier);out.set("amount",amount);out.set("mult",mult);
+  title=label+" on "+GAMES[game];
+  desc=label+" "+mult+"x ("+amount.toLocaleString("en-US")+" ZRO) on "+GAMES[game]+". Free to play, play credits only, no real money. build by zeronom";
+}else if(kind==="level"&&(game==="warehouse"||game==="resto")){
+  var max=game==="resto"?100:999,value=num(q.get("value"),1,max);
+  if(value===null)return;
+  out.set("value",value);
+  var t=titleOf(game==="resto"?RT:LT,value);
+  if(game==="resto"&&q.get("served")!==null){
+    var served=num(q.get("served"),0,999999999);if(served===null)return;
+    out.set("served",served);
+    desc="Level "+value+"/100 — "+t+", "+served.toLocaleString("en-US")+" orders served in Cat Resto Tycoon. Free to play, play credits only, no real money. build by zeronom";
+  }else desc="Level "+value+"/"+max+" — "+t+" in "+GAMES[game]+". Free to play, play credits only, no real money. build by zeronom";
+  title="Level "+value+" — "+t+" in "+GAMES[game];
+}else if(kind==="score"&&SCORE[game]!==undefined){
+  var v=num(q.get("value"),0,SCORE[game]);if(v===null)return;
+  out.set("value",v);
+  title=v.toLocaleString("en-US")+" in "+GAMES[game];
+  desc="Scored "+v.toLocaleString("en-US")+" in "+GAMES[game]+" (Zeronom Games). Free to play, play credits only, no real money. build by zeronom";
+}else if(kind==="streak"&&game==="bonus"){
+  var d=num(q.get("value"),1,10000);if(d===null)return;
+  out.set("value",d);
+  title=d+"-Day Streak in Zeronom Games";
+  desc=d+"-day play streak in Zeronom Games. 19 free games, play credits only, no real money. build by zeronom";
+}else if(kind==="play"){
+  title="Playing "+GAMES[game]+" in Zeronom Games";
+  desc="Playing "+GAMES[game]+" in Zeronom Games. Free to play, play credits only, no real money. build by zeronom";
+}else return;
+document.title=title;
+document.getElementById("title").textContent=title;
+document.getElementById("desc").textContent=desc;
+document.getElementById("card").src="https://zeronom-bonus.zeronom.workers.dev/share/achievement-card.png?"+out.toString();
+document.getElementById("card").alt=title;
+var shareUrl="https://sunarus.github.io/zeronom-share/?"+out.toString();
+var caption=desc;
+document.getElementById("shX").onclick=function(){window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(caption)+"&url="+encodeURIComponent(shareUrl),"_blank","noopener");};
+document.getElementById("shFb").onclick=function(){window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl)+"&quote="+encodeURIComponent(caption),"_blank","noopener");};
+document.getElementById("shCopy").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(caption+" "+shareUrl);this.textContent="✓ COPIED";};
+document.getElementById("shIg").onclick=function(){
+ var btn=this;
+ fetch("https://zeronom-bonus.zeronom.workers.dev/share/achievement-card.png?"+out.toString())
+ .then(function(r){if(!r.ok)throw new Error("card");return r.blob();})
+ .then(function(blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="zeronom-achievement.png";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);
+  if(navigator.clipboard)navigator.clipboard.writeText(caption+" "+shareUrl);btn.textContent="✓ IG READY";})
+ .catch(function(){if(navigator.clipboard)navigator.clipboard.writeText(caption+" "+shareUrl);btn.textContent="CAPTION COPIED";});
+};
+})();
+</script>
+</body>
+</html>
